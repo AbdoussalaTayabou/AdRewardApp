@@ -1,0 +1,925 @@
+# ============================================
+# FICHIER : adreward.kv
+# Design complet - Thème Sombre + Orange
+# ============================================
+
+# ---- ÉCRAN CONNEXION ----
+<LoginScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.08, 0.08, 0.08, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: [40, 50, 40, 30]
+        spacing: 20
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.28
+
+            Label:
+                text: "⚡"
+                font_size: 55
+                size_hint_y: 0.55
+
+            Label:
+                text: "AdRewardApp"
+                font_size: 34
+                bold: True
+                color: 1, 0.5, 0, 1
+                size_hint_y: 0.45
+
+        Label:
+            text: "Regarde des pubs, gagne de l'argent !"
+            font_size: 13
+            color: 0.6, 0.6, 0.6, 1
+            size_hint_y: 0.07
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.55
+            spacing: 14
+            padding: [20, 20, 20, 20]
+            canvas.before:
+                Color:
+                    rgba: 0.15, 0.15, 0.15, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [20]
+
+            TextInput:
+                id: email_input
+                hint_text: "📧  Adresse email"
+                hint_text_color: 0.5, 0.5, 0.5, 1
+                font_size: 16
+                multiline: False
+                size_hint_y: 0.22
+                background_color: 0.2, 0.2, 0.2, 1
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 1, 0.5, 0, 1
+                padding: [15, 12, 15, 12]
+
+            TextInput:
+                id: password_input
+                hint_text: "🔒  Mot de passe"
+                hint_text_color: 0.5, 0.5, 0.5, 1
+                font_size: 16
+                multiline: False
+                password: True
+                size_hint_y: 0.22
+                background_color: 0.2, 0.2, 0.2, 1
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 1, 0.5, 0, 1
+                padding: [15, 12, 15, 12]
+
+            Button:
+                text: "SE CONNECTER"
+                font_size: 16
+                bold: True
+                size_hint_y: 0.25
+                color: 1, 1, 1, 1
+                background_color: 0, 0, 0, 0
+                canvas.before:
+                    Color:
+                        rgba: 1, 0.5, 0, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+                on_press: root.se_connecter()
+
+            Button:
+                text: "Pas de compte ?  S'inscrire →"
+                font_size: 13
+                size_hint_y: 0.16
+                background_color: 0, 0, 0, 0
+                color: 1, 0.5, 0, 1
+                on_press: root.manager.current = "register"
+
+        Widget:
+            size_hint_y: 0.05
+
+
+# ---- ÉCRAN INSCRIPTION ----
+<RegisterScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.08, 0.08, 0.08, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: [35, 35, 35, 25]
+        spacing: 14
+
+        Label:
+            text: "⚡ Créer un compte"
+            font_size: 28
+            bold: True
+            color: 1, 0.5, 0, 1
+            size_hint_y: 0.1
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.78
+            spacing: 12
+            padding: [20, 20, 20, 20]
+            canvas.before:
+                Color:
+                    rgba: 0.15, 0.15, 0.15, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [20]
+
+            TextInput:
+                id: username_input
+                hint_text: "👤  Nom d'utilisateur"
+                hint_text_color: 0.5, 0.5, 0.5, 1
+                font_size: 15
+                multiline: False
+                size_hint_y: 0.17
+                background_color: 0.2, 0.2, 0.2, 1
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 1, 0.5, 0, 1
+                padding: [15, 10, 15, 10]
+
+            TextInput:
+                id: email_input
+                hint_text: "📧  Adresse email"
+                hint_text_color: 0.5, 0.5, 0.5, 1
+                font_size: 15
+                multiline: False
+                size_hint_y: 0.17
+                background_color: 0.2, 0.2, 0.2, 1
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 1, 0.5, 0, 1
+                padding: [15, 10, 15, 10]
+
+            TextInput:
+                id: password_input
+                hint_text: "🔒  Mot de passe"
+                hint_text_color: 0.5, 0.5, 0.5, 1
+                font_size: 15
+                multiline: False
+                password: True
+                size_hint_y: 0.17
+                background_color: 0.2, 0.2, 0.2, 1
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 1, 0.5, 0, 1
+                padding: [15, 10, 15, 10]
+
+            TextInput:
+                id: confirm_input
+                hint_text: "🔒  Confirmer mot de passe"
+                hint_text_color: 0.5, 0.5, 0.5, 1
+                font_size: 15
+                multiline: False
+                password: True
+                size_hint_y: 0.17
+                background_color: 0.2, 0.2, 0.2, 1
+                foreground_color: 1, 1, 1, 1
+                cursor_color: 1, 0.5, 0, 1
+                padding: [15, 10, 15, 10]
+
+            Button:
+                text: "S'INSCRIRE"
+                font_size: 16
+                bold: True
+                size_hint_y: 0.2
+                color: 1, 1, 1, 1
+                background_color: 0, 0, 0, 0
+                canvas.before:
+                    Color:
+                        rgba: 1, 0.5, 0, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+                on_press: root.sinscrire()
+
+        Button:
+            text: "← Déjà un compte ? Se connecter"
+            font_size: 13
+            size_hint_y: 0.08
+            background_color: 0, 0, 0, 0
+            color: 1, 0.5, 0, 1
+            on_press: root.aller_connexion()
+
+
+# ---- ÉCRAN PRINCIPAL ----
+<HomeScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.08, 0.08, 0.08, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+
+        # Contenu principal
+        BoxLayout:
+            orientation: "vertical"
+            padding: [20, 25, 20, 10]
+            spacing: 14
+            size_hint_y: 0.88
+
+            # En-tête
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: 0.09
+
+                Label:
+                    id: label_username
+                    text: "Bonjour ! 👋"
+                    font_size: 20
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: "left"
+                    text_size: self.size
+                    valign: "middle"
+
+            # Bannière publicitaire automatique
+            BoxLayout:
+                id: banner_pub
+                size_hint_y: 0.13
+                padding: [10, 8, 10, 8]
+                canvas.before:
+                    Color:
+                        rgba: 0.18, 0.18, 0.18, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+                Label:
+                    id: label_banner
+                    text: "📢 Chargement de la publicité..."
+                    font_size: 13
+                    color: 0.7, 0.7, 0.7, 1
+                    halign: "center"
+                    text_size: self.size
+                    valign: "middle"
+
+            # Carte solde
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: 0.2
+                padding: [20, 12, 20, 12]
+                canvas.before:
+                    Color:
+                        rgba: 1, 0.5, 0, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [18]
+
+                Label:
+                    text: "💰 Ton Solde"
+                    font_size: 14
+                    color: 1, 1, 1, 0.85
+                    size_hint_y: 0.35
+                    bold: True
+                    halign: "center"
+                    text_size: self.size
+                    valign: "middle"
+
+                Label:
+                    id: label_solde
+                    text: "0.00 FCFA"
+                    font_size: 30
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: 0.65
+                    halign: "center"
+                    text_size: self.size
+                    valign: "middle"
+
+            # Compteur pub
+            Label:
+                id: label_compteur
+                text: ""
+                font_size: 18
+                color: 1, 0.5, 0, 1
+                bold: True
+                size_hint_y: 0.07
+                halign: "center"
+                text_size: self.size
+                valign: "middle"
+
+            # Bouton pub principal
+            Button:
+                id: btn_pub
+                text: "▶  Regarder une publicité"
+                font_size: 17
+                bold: True
+                size_hint_y: 0.17
+                color: 1, 1, 1, 1
+                background_color: 0, 0, 0, 0
+                canvas.before:
+                    Color:
+                        rgba: 1, 0.5, 0, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [14]
+                on_press: root.regarder_pub()
+
+            # Stats du jour
+            BoxLayout:
+                orientation: "horizontal"
+                size_hint_y: 0.14
+                spacing: 12
+
+                # Pubs vues aujourd'hui
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: [10, 8, 10, 8]
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12]
+
+                    Label:
+                        text: "Pubs aujourd'hui"
+                        font_size: 11
+                        color: 0.6, 0.6, 0.6, 1
+                        size_hint_y: 0.4
+                        halign: "center"
+                        text_size: self.size
+                        valign: "middle"
+
+                    Label:
+                        id: label_nb_pubs
+                        text: "0"
+                        font_size: 20
+                        bold: True
+                        color: 1, 0.5, 0, 1
+                        size_hint_y: 0.6
+                        halign: "center"
+                        text_size: self.size
+                        valign: "middle"
+
+                # Gains du jour
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: [10, 8, 10, 8]
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12]
+
+                    Label:
+                        text: "Gains du jour"
+                        font_size: 11
+                        color: 0.6, 0.6, 0.6, 1
+                        size_hint_y: 0.4
+                        halign: "center"
+                        text_size: self.size
+                        valign: "middle"
+
+                    Label:
+                        id: label_gain_jour
+                        text: "0 FCFA"
+                        font_size: 20
+                        bold: True
+                        color: 1, 0.5, 0, 1
+                        size_hint_y: 0.6
+                        halign: "center"
+                        text_size: self.size
+                        valign: "middle"
+
+                # Gain par pub
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: [10, 8, 10, 8]
+                    canvas.before:
+                        Color:
+                            rgba: 0.15, 0.15, 0.15, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12]
+
+                    Label:
+                        text: "Gain/pub"
+                        font_size: 11
+                        color: 0.6, 0.6, 0.6, 1
+                        size_hint_y: 0.4
+                        halign: "center"
+                        text_size: self.size
+                        valign: "middle"
+
+                    Label:
+                        text: "50 FCFA"
+                        font_size: 20
+                        bold: True
+                        color: 1, 0.5, 0, 1
+                        size_hint_y: 0.6
+                        halign: "center"
+                        text_size: self.size
+                        valign: "middle"
+
+        # Barre de navigation en bas
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint_y: 0.1
+            padding: [10, 5, 10, 5]
+            spacing: 5
+            canvas.before:
+                Color:
+                    rgba: 0.12, 0.12, 0.12, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            # Bouton Accueil (actif)
+            Button:
+                text: "🏠\nAccueil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 1, 0.5, 0, 1
+                halign: "center"
+
+            # Bouton Historique
+            Button:
+                text: "📋\nHistorique"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                halign: "center"
+                on_press: root.aller_historique()
+
+            # Bouton Retrait
+            Button:
+                text: "💸\nRetrait"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                halign: "center"
+                on_press: root.aller_retrait()
+
+            # Bouton Profil
+            Button:
+                text: "👤\nProfil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                halign: "center"
+                on_press: root.aller_profil()
+
+
+# ---- ÉCRAN HISTORIQUE ----
+<HistoryScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.08, 0.08, 0.08, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+
+        # Contenu
+        BoxLayout:
+            orientation: "vertical"
+            padding: [20, 25, 20, 10]
+            spacing: 14
+            size_hint_y: 0.9
+
+            Label:
+                text: "📋 Historique des gains"
+                font_size: 22
+                bold: True
+                color: 1, 0.5, 0, 1
+                size_hint_y: 0.08
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: 0.1
+                padding: [15, 8, 15, 8]
+                canvas.before:
+                    Color:
+                        rgba: 1, 0.5, 0, 0.2
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+                Label:
+                    id: label_total
+                    text: "Total gagné : 0.00 FCFA"
+                    font_size: 16
+                    bold: True
+                    color: 1, 0.5, 0, 1
+
+            ScrollView:
+                size_hint_y: 0.82
+
+                GridLayout:
+                    id: liste_historique
+                    cols: 1
+                    size_hint_y: None
+                    height: self.minimum_height
+                    spacing: 8
+                    padding: [0, 5, 0, 5]
+
+        # Barre navigation
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint_y: 0.1
+            padding: [10, 5, 10, 5]
+            spacing: 5
+            canvas.before:
+                Color:
+                    rgba: 0.12, 0.12, 0.12, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Button:
+                text: "🏠\nAccueil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.retour()
+
+            Button:
+                text: "📋\nHistorique"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 1, 0.5, 0, 1
+
+            Button:
+                text: "💸\nRetrait"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.aller_retrait()
+
+            Button:
+                text: "👤\nProfil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.aller_profil()
+
+
+# ---- ÉCRAN RETRAIT ----
+<WithdrawScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.08, 0.08, 0.08, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: [25, 30, 25, 15]
+            spacing: 16
+            size_hint_y: 0.9
+
+            Label:
+                text: "💸 Retrait d'argent"
+                font_size: 24
+                bold: True
+                color: 1, 0.5, 0, 1
+                size_hint_y: 0.09
+
+            # Carte solde disponible
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: 0.16
+                padding: [20, 12, 20, 12]
+                canvas.before:
+                    Color:
+                        rgba: 1, 0.5, 0, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [16]
+
+                Label:
+                    id: label_solde_dispo
+                    text: "Solde disponible : 0.00 FCFA"
+                    font_size: 18
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: "center"
+                    text_size: self.size
+                    valign: "middle"
+
+            # Info minimum
+            Label:
+                id: label_info
+                text: ""
+                font_size: 14
+                size_hint_y: 0.1
+                halign: "center"
+                text_size: self.size
+                valign: "middle"
+
+            # Formulaire retrait
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: 0.45
+                spacing: 14
+                padding: [20, 20, 20, 20]
+                canvas.before:
+                    Color:
+                        rgba: 0.15, 0.15, 0.15, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [16]
+
+                Label:
+                    text: "Informations de paiement"
+                    font_size: 15
+                    bold: True
+                    color: 1, 0.5, 0, 1
+                    size_hint_y: 0.2
+                    halign: "center"
+                    text_size: self.size
+                    valign: "middle"
+
+                TextInput:
+                    id: input_numero
+                    hint_text: "📱  Numéro Mobile Money"
+                    hint_text_color: 0.5, 0.5, 0.5, 1
+                    font_size: 15
+                    multiline: False
+                    size_hint_y: 0.28
+                    background_color: 0.2, 0.2, 0.2, 1
+                    foreground_color: 1, 1, 1, 1
+                    cursor_color: 1, 0.5, 0, 1
+                    padding: [15, 10, 15, 10]
+                    input_filter: "int"
+
+                TextInput:
+                    id: input_operateur
+                    hint_text: "🏦  Opérateur (Orange, Moov...)"
+                    hint_text_color: 0.5, 0.5, 0.5, 1
+                    font_size: 15
+                    multiline: False
+                    size_hint_y: 0.28
+                    background_color: 0.2, 0.2, 0.2, 1
+                    foreground_color: 1, 1, 1, 1
+                    cursor_color: 1, 0.5, 0, 1
+                    padding: [15, 10, 15, 10]
+
+                Button:
+                    id: btn_retirer
+                    text: "DEMANDER UN RETRAIT"
+                    font_size: 15
+                    bold: True
+                    size_hint_y: 0.28
+                    color: 1, 1, 1, 1
+                    background_color: 0, 0, 0, 0
+                    canvas.before:
+                        Color:
+                            rgba: 1, 0.5, 0, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12]
+                    on_press: root.valider_retrait()
+
+        # Barre navigation
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint_y: 0.1
+            padding: [10, 5, 10, 5]
+            spacing: 5
+            canvas.before:
+                Color:
+                    rgba: 0.12, 0.12, 0.12, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Button:
+                text: "🏠\nAccueil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.retour()
+
+            Button:
+                text: "📋\nHistorique"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.aller_historique()
+
+            Button:
+                text: "💸\nRetrait"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 1, 0.5, 0, 1
+
+            Button:
+                text: "👤\nProfil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.aller_profil()
+
+
+# ---- ÉCRAN PROFIL ----
+<ProfileScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.08, 0.08, 0.08, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "vertical"
+
+        BoxLayout:
+            orientation: "vertical"
+            padding: [25, 30, 25, 15]
+            spacing: 18
+            size_hint_y: 0.9
+
+            Label:
+                text: "👤 Mon Profil"
+                font_size: 24
+                bold: True
+                color: 1, 0.5, 0, 1
+                size_hint_y: 0.09
+
+            # Avatar avec initiale
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: 0.22
+                spacing: 8
+
+                BoxLayout:
+                    size_hint_y: 0.75
+                    size_hint_x: 0.35
+                    pos_hint: {"center_x": 0.5}
+                    canvas.before:
+                        Color:
+                            rgba: 1, 0.5, 0, 1
+                        Ellipse:
+                            pos: self.pos
+                            size: self.size
+
+                    Label:
+                        id: label_initiale
+                        text: "?"
+                        font_size: 45
+                        bold: True
+                        color: 1, 1, 1, 1
+
+                Label:
+                    id: label_username
+                    text: ""
+                    font_size: 20
+                    bold: True
+                    color: 1, 1, 1, 1
+                    size_hint_y: 0.25
+                    halign: "center"
+                    text_size: self.size
+                    valign: "middle"
+
+            # Infos utilisateur
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: 0.35
+                spacing: 12
+                padding: [20, 20, 20, 20]
+                canvas.before:
+                    Color:
+                        rgba: 0.15, 0.15, 0.15, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [16]
+
+                BoxLayout:
+                    orientation: "horizontal"
+                    size_hint_y: 0.3
+
+                    Label:
+                        text: "📧 Email :"
+                        font_size: 14
+                        color: 0.6, 0.6, 0.6, 1
+                        size_hint_x: 0.35
+                        halign: "left"
+                        text_size: self.size
+                        valign: "middle"
+
+                    Label:
+                        id: label_email
+                        text: ""
+                        font_size: 14
+                        color: 1, 1, 1, 1
+                        size_hint_x: 0.65
+                        halign: "right"
+                        text_size: self.size
+                        valign: "middle"
+
+                BoxLayout:
+                    orientation: "horizontal"
+                    size_hint_y: 0.3
+
+                    Label:
+                        text: "💰 Solde :"
+                        font_size: 14
+                        color: 0.6, 0.6, 0.6, 1
+                        size_hint_x: 0.35
+                        halign: "left"
+                        text_size: self.size
+                        valign: "middle"
+
+                    Label:
+                        id: label_solde
+                        text: "0.00 FCFA"
+                        font_size: 14
+                        bold: True
+                        color: 1, 0.5, 0, 1
+                        size_hint_x: 0.65
+                        halign: "right"
+                        text_size: self.size
+                        valign: "middle"
+
+            # Bouton déconnexion
+            Button:
+                text: "⏻  Se déconnecter"
+                font_size: 16
+                bold: True
+                size_hint_y: 0.14
+                color: 1, 1, 1, 1
+                background_color: 0, 0, 0, 0
+                canvas.before:
+                    Color:
+                        rgba: 0.8, 0.2, 0.1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+                on_press: root.se_deconnecter()
+
+        # Barre navigation
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint_y: 0.1
+            padding: [10, 5, 10, 5]
+            spacing: 5
+            canvas.before:
+                Color:
+                    rgba: 0.12, 0.12, 0.12, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Button:
+                text: "🏠\nAccueil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.aller_accueil()
+
+            Button:
+                text: "📋\nHistorique"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.aller_historique()
+
+            Button:
+                text: "💸\nRetrait"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 0.6, 0.6, 0.6, 1
+                on_press: root.aller_retrait()
+
+            Button:
+                text: "👤\nProfil"
+                font_size: 11
+                background_color: 0, 0, 0, 0
+                color: 1, 0.5, 0, 1
